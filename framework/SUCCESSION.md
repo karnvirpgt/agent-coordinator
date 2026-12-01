@@ -70,7 +70,9 @@ without progress. Budget exhaustion is never permission to close an unsaved sess
    not itself or another active task. On Orca use `terminal close --terminal
    <handle> --json`; verify that single handle is gone. Never close a whole tab,
    workspace or all terminals. Then notify the owner which workers will do what
-   (or that none are needed), and dispatch within approved scope and spend.
+   (or that none are needed). For coding workers, carry forward the report,
+   deadline and approved or timeout model set from PLAYBOOK.md. A takeover
+   notice does not replace that decision or restart its 30-minute wait.
 
 If the host lacks a meter, launch, mailbox or exact close capability, report
 which step is unverified or blocked; leave the recoverable session intact.

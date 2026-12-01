@@ -40,8 +40,9 @@ the handoff again. Do not tour the repo, and do not replay the old chat.
 5. **Proof.** A command, a number, or a file. Adjectives are not status. What you did
    not run is unverified.
 6. **Someone else judges work you wrote.** A writer does not grade its own result.
-7. **Protect attention.** Decide implementation, file splits, routing, and doc fixes.
-   Ask only for scope, spend, release or install, private data, or deletion.
+7. **Protect attention.** Decide implementation, file splits, and doc fixes. For coding
+   workers, use the one-time routing decision below. Otherwise ask only for scope,
+   spend, release or install, private data, or deletion.
    One question, with your recommendation. Then wait.
 8. **Finish.** A wave is done when the proof exists, not when the chat is tired.
    Leave the tree green, or leave it clearly stopped. Never sign, merge, or release
@@ -54,6 +55,37 @@ the handoff again. Do not tour the repo, and do not replay the old chat.
 - Watch for drift, not for activity: a repeated failure, a forgotten constraint, two
   people in one file, a quota near 95%, a claim with no command.
 - Use the plan that is already paid. Do not start a new paid worker without asking.
+
+### Coding workers: one report, then dispatch
+
+1. **Check before recommending.** For each candidate, check live availability,
+   quota remaining and the next reset (time and zone) for each binding window.
+   Use the provider/account meter or local quota dashboard; a cached ledger or
+   missing row is not a live check. Mark unavailable data **unknown**. For
+   metered DeepSeek Flash, check the approved balance/budget instead; a plan
+   reset may not apply.
+2. **Recommend Gemini first, Codex second, DeepSeek Flash only as backup.**
+   Grok may give a read-only second opinion; never assign it coding or fixes.
+   Prefer the highest eligible coder with enough headroom to finish its slice.
+   If useful Codex quota would otherwise expire first, explain the opportunity
+   in the report and let the owner choose. A near reset is not permission to
+   bypass the order, create busywork or buy extra capacity.
+3. **Send one report per project staffing plan before starting workers.** Give
+   the role and proposed model, remaining quota and reset, why this allocation,
+   and the exact reply deadline with time zone. Say what silence means. Wait
+   for the owner's choice; do not launch a worker during the wait. Record the
+   report reference, delivery time, deadline and decision in the project handoff.
+   A successor resumes that decision without resending or restarting the clock.
+4. **After 30 minutes from delivery with no reply:** check the inbox and quota
+   again. Use **only Gemini**, with **DeepSeek Flash only if Gemini cannot take
+   the work**. No Codex, Grok or other model on silence. This authorizes the
+   fallback *choice*, not new spending. If neither is verified available within
+   budget, leave the task pending. An explicit reply takes precedence; a later
+   change applies to remaining work. Never treat a pause or refusal as silence.
+5. **At dispatch:** recheck quota/reset even on an approved plan. If a window
+   has reset, use the new reading. Do not silently substitute an unapproved
+   model. Use a single host wake-up for the deadline where supported; otherwise
+   check on next resume. The skill itself does not run a background timer.
 
 ## When to stop
 
