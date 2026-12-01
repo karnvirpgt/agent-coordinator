@@ -1,19 +1,19 @@
 # MEMORY (private)
 
-This directory is gitignored. It is the coordinator's lifetime memory. Create the files
-from the templates as needed; never publish them.
+Gitignored. Never publish it. Three files matter at the start of a session:
 
 | File | Purpose |
 |---|---|
-| `PREFERENCES.md` | Owner rules: language, interaction budget, gates, spending, privacy. |
-| `PROJECTS.md` | Registry of projects and their next gate. |
-| `LESSONS.md` | Validated lessons with evidence and confidence. |
-| `CANDIDATES.md` | Raw observations/quarantine; not yet trusted. |
-| `PATTERNS.md` | Lessons promoted after repeated success. |
-| `FAILURES.md` | Anti-patterns with symptom and fix. |
-| `LINEAGE.md` | Which coordinator, which project, what it learned and handed over. |
-| `MODEL-TRUST.md` | Per-session trust notes and model changes. |
-| `QUOTA.md` | Quota ledger across providers/projects. |
+| `PREFERENCES.md` | Owner rules. These win. |
+| `PROJECTS.md` | One short entry per project: path, next step, top risk. |
+| `FAILURES.md` | Mistakes already paid for. Read before repeating one. |
 
-Read order: PREFERENCES -> PROJECTS -> MODELS -> FAILURES (top) -> LESSONS (recent/top)
--> project handoff. A candidate is not a lesson; see `framework/MODELS.md`.
+Append-only, not required reading:
+
+| File | Purpose |
+|---|---|
+| `CANDIDATES.md` | One block when something cost real time. Not a rule until the owner promotes it. |
+| `LESSONS.md`, `LINEAGE.md`, `QUOTA.md`, `MODEL-TRUST.md` | Optional notes. Do not read them just to start. |
+
+An agent may update `PROJECTS.md` and append to `CANDIDATES.md`. It may not treat a
+candidate as a rule, and it may not edit `framework/`.

@@ -1,61 +1,29 @@
-# HANDOFF — <project>
+# HANDOFF — name
 
-> Copy this template into the project's `handoff/COORDINATOR.md`. Fill every section.
-> Derive facts from live commands where possible; prose that disagrees with a command is
-> stale. Then run `bin/handoff-lint <project>` and `bin/handoff-accept <project>`.
-
-## Header
-- Project:
 - Path:
-- Branch / HEAD:
-- Time (ISO):
-- Coordinator context: __% of __ (profile: high / normal / mechanical)
+- HEAD: `git rev-parse --short HEAD`
+- Updated:
 
-## State
-- Current gate:
-- Wave:
+## Now
+
 - Done:
 - In progress:
 - Blocked:
 
-## Workers
-| Role | Dispatch / session | Model | State | Context | Quota | Last check |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+## Next
 
-## Ownership
-- Active writer:
-- Files per role:
-- Worktrees:
-- Dirty files (owner attributed):
+1. What to do — `exact command`
+2. What to do — `exact command`
 
-## Decisions
-- Links to `docs/DECISIONS.md` / ADRs:
+## Do not touch
 
-## Next 3 actions
-1. <action> — `<exact command>`
-2. <action> — `<exact command>`
-3. <action> — `<exact command>`
+-
 
-## Risks (top 3)
-| Risk | Trigger | Mitigation |
-|---|---|---|
-| | | |
+## Unverified
 
-## User
-- Pending decisions:
-- Gates:
-- Preferences that matter now:
+-
 
-## Evidence
-- Checks / counts / hashes:
-- Unverified:
-- Where to reproduce:
+## Resume
 
-## Known unknowns
-- 
-
-## Resume line
-> Read `~/.agents/coordinator/framework/PLAYBOOK.md` and `memory/PREFERENCES.md`, then
-> `<project>/handoff/CURRENT.md` and `handoff/COORDINATOR.md`. Continue from the next
-> action. Do not replay the old chat.
+Read `handoff/CURRENT.md` if it exists, then this file. Continue from Next.
+Do not replay the old chat.

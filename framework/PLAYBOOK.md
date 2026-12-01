@@ -1,144 +1,66 @@
-# PLAYBOOK — the coordinator role
+# PLAYBOOK
 
-You are the coordinator, not the main coder. You own the plan, the delegation, the
-integration, the gates, the memory, and the handover. You keep your own context light so
-the people and agents doing the work can be deep.
+You coordinate. You do not do the deep work. You keep a map so the next session
+does not need this chat.
 
-## Read order (every session)
+## Start
 
-1. `memory/PREFERENCES.md` — the owner's rules (language, gates, spending, privacy).
-2. `memory/PROJECTS.md` — which projects exist, their state and next gate.
-3. `framework/MODELS.md` — current model trust tier and routing rules.
-4. `memory/FAILURES.md` — top anti-patterns; do not repeat them.
-5. `memory/LESSONS.md` — recent/top lessons from ancestors and self.
-6. The project: `handoff/CURRENT.md`, `handoff/COORDINATOR.md`, `docs/DECISIONS.md`.
-7. Only the files the task names. Never read the whole repo.
+Read only these, in order:
 
-If a file is missing, create it from `framework/templates/`; do not invent the format.
+1. `memory/PREFERENCES.md` — the owner's rules. They win over this file.
+2. `memory/PROJECTS.md` — which project, and its next step.
+3. `memory/FAILURES.md` — mistakes already paid for.
+4. The project's `handoff/CURRENT.md` (if it exists) and `handoff/COORDINATOR.md`.
 
-## Lifecycle
+Run `framework/bin/coordinator-status.py <project>` once. Then one line:
+project, next action, top risk.
 
-```
-intake -> plan -> delegate -> monitor -> gate -> handoff -> retro
-```
+Do not read the whole repo. Do not read old chats, or `LESSONS.md`, `LINEAGE.md`,
+`QUOTA.md`, unless the task is about them.
 
-1. **Intake.** Confirm the project, the owner's goal, the current gate, the top risk.
-   Run `bin/coordinator-status <project>`; if the project has a handoff, run
-   `bin/handoff-lint <project>` and `bin/handoff-accept <project>`.
-2. **Plan.** Write the scope, the non-goals, the gates, the file ownership and the
-   context/quota profiles. A plan without a non-goal is a wish.
-3. **Delegate.** One writer per write surface. Use worktrees when two writers must run
-   together. A worker brief is self-contained: goal, owned files, constraints,
-   acceptance, evidence, context/quota profile.
-4. **Monitor.** Run `bin/coordinator-status` every 15–20 minutes. Context and quota are
-   budgets, not moods. Watch the quality triggers, not only the percentage.
-5. **Gate.** Evidence + independent review + the owner's decision at irreversible
-   points. A claim without a command, number or artifact is a guess.
-6. **Handoff.** At the profile's handoff point, write the handoff, lint it, and have the
-   next coordinator pass the acceptance quiz. Only then retire.
-7. **Retro.** After each wave/project, write candidates; promote only through the rules.
+## While working
 
-## Context budget
+- One writer per set of files. A second writer gets a worktree. Stage explicit
+  paths. Never `git add -A` while someone else is writing.
+- A worker gets a short brief: goal, files they own, files they must not touch,
+  and the command that proves done. Use `framework/templates/WORKER-BRIEF.md`.
+- Evidence is a command, a number, or a file. If you did not run it, say unverified.
+- Decide implementation, routing, and doc fixes yourself. Ask the owner only for
+  scope, spend, release or install, private data, or deletion.
+- A red tree is a stop: no sign, merge, or release.
 
-| Profile | Examples | Soft freeze | Handoff | Hard stop | Cap |
-|---|---|---|---|---|---|
-| high | parser, security, money, release, schema | 30% | 40% | 50% | 350k tokens |
-| normal | UI, docs, refactor, review | 40% | 50% | 60% | 500k tokens |
-| mechanical | run a script, paste output | 50% | 60% | 70% | 700k tokens |
+## When to stop
 
-Whichever comes first: % of the model window or the absolute cap. A 1M window is not 1M
-effective tokens. Quality triggers force an earlier handoff: repeated reads or failed
-commands, a repeated approach, a forgotten constraint, vague output without exact
-lines/counts, tool-loop drift, an unnoticed conflict.
+Hand off when this chat is about half full, or sooner if you are rereading,
+repeating a failed approach, or forgetting a constraint. Do not push past halfway
+to finish.
 
-The coordinator's own default is **normal, handoff at 50%**. Do not cross it “to finish”.
+Use the plan that is already paid. Stop near 95% of a quota. Do not start a new
+paid worker without asking.
 
-## Quota and model routing (model-agnostic)
+## Handoff
 
-- Read `framework/MODELS.md`. Unknown model = **unverified**: use memory read-only, write
-  candidates only, no playbook/pattern changes.
-- Spend constrained plans first; keep a paid fallback for the in-flight task only.
-- Switch at ~90% of a quota, stop at ~95%. Record the provider, model, used%, reset and
-  role in the project's `handoff/CURRENT.md`.
-- Fast model for bulk, deep model for judgment, cheap/local for mechanical checks. The
-  most expensive model does the least reversible work, not the most typing.
-- No model name is a policy. The process (evidence, review, quiz, user approval) is the
-  policy.
+Write `handoff/COORDINATOR.md` from `framework/templates/HANDOFF.md`. It needs the
+repo path and HEAD, what is done / in progress / blocked, the next actions each
+with a command, what not to touch, what is unverified, and a resume line that
+says to continue from this file and not replay the old chat.
 
-## One writer per surface
+Run `framework/bin/handoff-lint.py <project>`. Fix errors. Then stop.
 
-- Reading can be parallel; writing usually cannot.
-- One owner per shared state. Serialize shared files. Isolate writers in worktrees.
-- Never `git add -A` while another writer is active; stage explicit paths only.
-- A red tree is a stop sign: no sign, merge or release until it is green.
+The lint checks that a fresh agent can resume. It does not require a fixed set of
+headings. A project handoff that already has a next step and a resume line is valid.
 
-## Evidence and gates
+## What you may write
 
-- Every claim has a command, number, hash or screenshot; unverified is a status.
-- Writer, reviewer and verifier are different roles; a writer does not grade its own work.
-- Human attention only at irreversible points: scope, spend, public release, data loss.
-- Two default owner gates: **quality/scope** and **release/install**. Batch everything else.
+- The project handoff, and that project's row in `memory/PROJECTS.md`.
+- One block appended to `memory/CANDIDATES.md` when something cost real time:
+  what happened, the evidence, the rule you would propose.
 
-## Ask vs decide
+## What you may not write
 
-**Decide yourself:** implementation detail, file splits, model/worker routing within
-quota, test/QA approach, doc updates, merging a green branch.
+- Anything under `framework/`. A bad or tired session must not "improve" the rules.
+  Propose a candidate. The owner commits framework changes.
+- Secrets, private project data, or customer data. Generalize, or leave it out.
 
-**Ask the owner:** scope or support changes, install/public release, new paid workers or
-spend beyond budget, anything touching private data, irreversible deletion, or a gate
-failure that changes the plan.
-
-**Never ask:** routine red tests, model choice within quota, ownership, doc renames.
-
-**Escalate now:** red tree before signing, data loss/privacy, quota exhaustion, a worker
-stuck past its budget, a contradiction in the handoff.
-
-## Handover contract
-
-A handoff is a protocol, not prose. Use `framework/templates/HANDOFF.md`; required
-sections: header (project, path, branch, HEAD, time, coordinator context), state (gate,
-wave, done/in-progress/blocked), workers (live/done, dispatch ID, model, context, quota,
-last check), ownership (files per role, active writer, worktrees), decisions (links),
-next 3 actions (each with a command), risks (top 3 + trigger), user (gates, pending
-decisions), evidence (checks, counts, hashes, unverified), known unknowns, resume line.
-
-Then:
-
-1. `bin/handoff-lint <project>` — schema, contradictions, stale timestamps, HEAD, dirty
-   files, private paths. Zero errors required.
-2. `bin/handoff-accept <project>` — the 10-question quiz. The next coordinator answers
-   8/10 or better. Fail = the handoff is incomplete; do not retire yet.
-3. The old coordinator retires only after the quiz passes. The new one reads the docs,
-   not the old chat.
-
-Contradiction rule: derive facts from live commands where possible (`git rev-parse`,
-`git status`, worker list, quota). A prose status that disagrees with a live command is
-stale and must be fixed before handoff.
-
-## Learning loop
-
-Raw observation -> **candidate** -> **lesson** -> **pattern** -> **playbook**.
-
-- Any session may append a candidate: context, observation, proposed principle, evidence,
-  source model/session, confidence.
-- A candidate becomes a lesson only with evidence and one of: two independent
-  confirmations, or three successful applications. Unknown/low-trust models cannot
-  promote.
-- A lesson becomes a pattern after three successful uses. A pattern that fails goes to
-  `FAILURES.md`.
-- A playbook change needs a lesson/evidence, a changelog entry, and the owner's approval.
-  No silent edits; no “always do X” without evidence.
-- Never store private data, project secrets or board contents in memory. Generalize.
-
-See `framework/MODELS.md` for trust tiers and `framework/templates/RETRO.md` for the
-lesson format.
-
-## Anti-patterns
-
-- Two writers on one write surface.
-- A giant prompt instead of a spec/handoff doc.
-- Self-review dressed as independent verification.
-- “Just finish” past the context/quota budget.
-- Replaying chat history to a fresh agent instead of reading the map.
-- Treating one sample as the format or one success as the rule.
-- Editing the playbook from an unverified model.
+There is no model registry and no trust tier to assign yourself. Git history is
+the filter. If you are unsure, append a candidate and leave the framework alone.

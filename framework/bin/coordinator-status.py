@@ -40,8 +40,6 @@ def main() -> None:
         print("dirty:", "clean" if not status else f"{len(status.splitlines())} path(s)")
         handoff = project / "handoff/COORDINATOR.md"
         print("handoff:", "present" if handoff.exists() else "missing")
-        quiz = project / "handoff/ACCEPTANCE.md"
-        print("acceptance:", "present" if quiz.exists() else "missing")
 
     if shutil.which("orca"):
         print("\n-- quotas --")
@@ -54,7 +52,7 @@ def main() -> None:
         except Exception:
             print("quota unavailable")
 
-    print("\nNext: read PLAYBOOK.md, then the project handoff; handoff at 50% (normal).")
+    print("\nNext: read PLAYBOOK.md, then the project handoff. Stop at half context.")
 
 
 if __name__ == "__main__":
