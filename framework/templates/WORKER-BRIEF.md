@@ -1,12 +1,8 @@
 # WORKER BRIEF — role
 
-- Model:
-- Worktree:
+Outcome:
 
-## Read
-
-- The spec:
-- Only the files you own.
+Worktree:
 
 ## Own
 
@@ -18,8 +14,7 @@
 
 ## Done when
 
-- Command:
-- Expected:
+`command` prints:
 
-Stop at half your context, or sooner if you are repeating yourself. Write what
-you did, the command output, and the next step in `handoff/ROLE-<name>.md`. Then stop.
+Stop at half your context, or sooner if you are repeating yourself. Write the
+command output and what is left in `handoff/ROLE-<name>.md`. Then stop.

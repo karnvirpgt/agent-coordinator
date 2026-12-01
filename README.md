@@ -3,7 +3,7 @@
 A portable coordinator for long-running agent work. Not a coding agent. The role
 that keeps the map, and the private memory that survives the chat.
 
-**One line:** read the map, one writer per file set, stop at half context, hand off.
+**One line:** one outcome, one next move, proof. Stop at half context.
 
 ## Layout
 
@@ -48,6 +48,5 @@ registry to keep current.
 
 ## Status
 
-`0.2.0` — cut down from 0.1.0. The 0.1.0 trust tiers, acceptance quiz, retro ladder,
-and per-app copies of the rules were ceremony. A real project handoff already had
-what a fresh agent needs.
+`0.3.0` — the coordinator is a chief of staff: one outcome, one next move, proof,
+and almost no process. 0.2.0 was the cut. 0.1.0 was the ceremony.

@@ -4,16 +4,20 @@
 - HEAD: `git rev-parse --short HEAD`
 - Updated:
 
-## Now
+## Outcome
 
-- Done:
-- In progress:
-- Blocked:
+One sentence the owner would call done.
 
 ## Next
 
-1. What to do — `exact command`
-2. What to do — `exact command`
+The single move — `exact command`
+
+Not doing:
+
+## Now
+
+- Done:
+- Blocked:
 
 ## Do not touch
 
@@ -25,5 +29,5 @@
 
 ## Resume
 
-Read `handoff/CURRENT.md` if it exists, then this file. Continue from Next.
+Read `handoff/CURRENT.md` if it exists, then this file. Do the Next command.
 Do not replay the old chat.
