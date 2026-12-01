@@ -33,7 +33,8 @@ memory/                    private, gitignored (never pushed)
 ## Install (one machine)
 
 ```sh
-git clone <this-repo> "$HOME/OCRA PROJECTS/agent-coordinator"
+git clone https://github.com/karnvirpgt/agent-coordinator.git \
+  "$HOME/OCRA PROJECTS/agent-coordinator"
 ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator" "$HOME/.agents/coordinator"
 ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator/adapters/opencode" \
         "$HOME/.agents/skills/coordinator"
