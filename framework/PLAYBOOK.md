@@ -19,7 +19,8 @@ Read only these:
 Run `framework/bin/coordinator-status.py <project>` once.
 
 If the handoff disagrees with git HEAD, the dirty state, or a command you just ran,
-the command wins. Correct the handoff before you act on it.
+the command wins. If you own the handoff, correct it before acting. As the
+incoming reader, report the discrepancy to its current owner instead.
 
 Then one line: what "done" is, the single next move, and the risk that would make
 that move wrong. If you cannot name the move, you do not understand it yet. Read
@@ -56,8 +57,8 @@ the handoff again. Do not tour the repo, and do not replay the old chat.
 
 ## When to stop
 
-Stop at half the context, or sooner if you are rereading, repeating a failed approach,
-or forgetting a constraint. Do not cross halfway to finish.
+Apply the task profile to yourself and each worker. Freeze earlier if a constraint
+is forgotten or a failed approach repeats.
 
 The exact numbers, the relay states, the close order and the worker retirement are in
 `framework/SUCCESSION.md`. Follow it as written. Do not improvise a handover: a relay
@@ -74,10 +75,10 @@ Include HEAD, what not to touch, what is unverified, and a line that says not to
 replay the old chat.
 
 Run `framework/bin/handoff-lint.py <project>` (is it complete?), then
-`framework/bin/succession-check.py <project>` (is it true?). Fix errors and gaps, then
-hand over as `SUCCESSION.md` describes: spawn, wait for `## Accepted`, correct the file
-until the incoming restates it exactly, close your own terminal only after that. Lint
-checks that resume is possible. It does not grade judgment. A handoff full of status
+`framework/bin/succession-check.py <project>` (do the recorded Git facts match?).
+Follow `SUCCESSION.md`: verify the successor's read-back, save its acceptance and
+your lesson, release ownership and confirm takeover. The successor closes the
+retired terminal. Lint checks that resume is possible. It does not grade judgment. A handoff full of status
 and empty of a next command has failed.
 
 ## Grow

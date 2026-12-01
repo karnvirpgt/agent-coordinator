@@ -4,5 +4,5 @@
 2. `~/.agents/coordinator/memory/PREFERENCES.md`
 3. The project `handoff/CURRENT.md` and `handoff/COORDINATOR.md`
 
-Do not edit `framework/`. Do not replay an old chat. At half context, write the
-handoff and pass `handoff-lint`.
+Do not edit `framework/` without owner authorization. Do not replay an old chat.
+For context budgets, takeover and retirement, follow `framework/SUCCESSION.md`.

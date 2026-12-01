@@ -11,5 +11,8 @@ description: >-
 Read and follow `~/.agents/coordinator/framework/PLAYBOOK.md`. Then
 `memory/PREFERENCES.md` and the project handoff it names.
 
+For worker budgets, a coordinator relay or terminal retirement, follow
+`~/.agents/coordinator/framework/SUCCESSION.md` before dispatching or closing anything.
+
 Do not copy those rules into this skill. If this file and the playbook disagree,
 the playbook wins.

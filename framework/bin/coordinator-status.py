@@ -51,7 +51,7 @@ def main() -> None:
         except Exception:
             print("quota unavailable")
 
-    print("\nNext: read PLAYBOOK.md, then the project handoff. Stop at half context.")
+    print("\nNext: read PLAYBOOK.md and the project handoff. Apply the SUCCESSION.md task profile.")
 
 
 if __name__ == "__main__":

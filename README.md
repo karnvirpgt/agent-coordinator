@@ -27,11 +27,13 @@ In OpenCode, Codex, Pi, Orca, or any agent that can read files, say:
 OpenCode also loads the `coordinator` skill when the work is planning, delegation,
 or a handover. `/coordinator-start` does the same.
 
-At half context it writes `<project>/handoff/COORDINATOR.md`, runs `handoff-lint` and
+At the task's handoff threshold it writes `<project>/handoff/COORDINATOR.md`, runs `handoff-lint` and
 `succession-check`, then relays: a fresh coordinator restates the handoff, the old one
 corrects any drift, and only then does the old terminal close. `framework/SUCCESSION.md`
-is the full contract — one live coordinator at all times, worker terminals closed only
-after their work is saved and verified.
+is the full contract: one coordinator in charge during overlap. The successor
+closes the retired coordinator after confirmed takeover. Workers close only after
+their work is saved and verified. Launch, messaging and closure require a host
+that provides them; the read-only checks do not launch agents or close terminals.
 
 ## How it grows
 
@@ -51,7 +53,7 @@ run from changing the skill for everyone else.
 install.sh
 framework/PLAYBOOK.md       the contract
 framework/templates/        handoff, worker brief, empty memory
-framework/bin/              handoff-lint, coordinator-status
+framework/bin/              handoff-lint, succession-check, coordinator-status
 adapters/                   pointers for OpenCode, Codex, Pi, Orca
 memory/                     private, created on install
 ```
@@ -60,4 +62,4 @@ memory/                     private, created on install
 
 MIT. See [LICENSE](LICENSE).
 
-`0.4.0`
+See `VERSION` for the installed framework version.

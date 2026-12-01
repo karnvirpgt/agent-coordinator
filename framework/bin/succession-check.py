@@ -1,132 +1,91 @@
 #!/usr/bin/env python3
-"""succession-check — does this handoff match the live tree?
-
-Complements handoff-lint: lint checks that a handoff is *complete*, this checks that
-it is *true*. Read-only. Exit 1 when any gap remains, so it can gate a relay.
-
-Usage:
-    succession-check.py <project-path> [--accepted]
-
-    --accepted   also require the incoming coordinator's `## Accepted` block
-                 (six lines: outcome, gate, HEAD, next command, top risk, unverified)
-"""
-from __future__ import annotations
-
+"""Read-only relay check. Exit 0 on a match, 1 on a gap, 2 on invalid usage."""
+import argparse
+import hashlib
+import os
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 HANDOFF = "handoff/COORDINATOR.md"
-ACCEPT_FIELDS = ["outcome", "gate", "head", "next command", "top risk", "unverified"]
-FILE_PREFIX = re.compile(r"^[+-]{0,3}\s*[AMDRU?!]{1,2}\s+(\S+)")
+READBACK = {"Relay": "Relay", "Outcome": "Outcome", "Gate": "Gate", "HEAD": "HEAD",
+            "Next command": "Next", "Top risk": "Risks", "Unverified": "Unverified"}
 
 
-def run(cmd: list[str], cwd: Path) -> str:
+def git(project, *args, check=True):
+    return subprocess.run(["git", *args], cwd=project, capture_output=True,
+                          env={**os.environ, "LC_ALL": "C", "GIT_OPTIONAL_LOCKS": "0"},
+                          timeout=15, check=check)
+
+
+def facts(project):
+    probe = git(project, "rev-parse", "--is-inside-work-tree", check=False)
+    if probe.returncode:
+        if b"not a git repository" not in probe.stderr or any(
+            (p / ".git").exists() for p in (project, *project.parents)
+        ):
+            raise ValueError("Git state unavailable")
+        return {"HEAD": "non-git", "Branch": "non-git", "Working tree": "verify manually"}
+    if probe.stdout.strip() != b"true":
+        raise ValueError("project is not a working tree")
+    head = git(project, "rev-parse", "--verify", "HEAD").stdout.decode().strip()
+    branch = git(project, "branch", "--show-current").stdout.decode().strip() or "detached"
+    # Exclude the relay file itself: writing the receipt must not invalidate it.
+    status = git(project, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                 "--", ".", f":(exclude){HANDOFF}").stdout
+    tree = "dirty " + hashlib.sha256(status).hexdigest() if status else "clean"
+    return {"HEAD": head, "Branch": branch, "Working tree": tree}
+
+
+def verify(text, live, accepted):
+    chunks = re.split(r"^## ([^\n]+)$", text, flags=re.M)
+    sections = {}
+    for name, body in zip(chunks[1::2], chunks[2::2]):
+        if name in sections:
+            raise ValueError(f"duplicate section: {name}")
+        sections[name] = body.strip()
+
+    for name in {*READBACK.values(), *live, "Now", "Ownership", "Do not touch", "Resume"}:
+        value = sections.get(name, "")
+        if not value or re.search(r"<[^<>\n]+>", value):
+            raise ValueError(f"missing or unfilled: {name}")
+    for name, expected in live.items():
+        if sections[name] != expected:
+            raise ValueError(f"live {name} differs; refresh --facts and review")
+    if not re.fullmatch(r"`[^`\n]+`", sections["Next"]):
+        raise ValueError("Next must be one command in backticks")
+    if any("\n" in sections[name] for name in READBACK.values()):
+        raise ValueError("each read-back fact must fit on one line")
+    if "Accepted" not in sections:
+        raise ValueError("missing Accepted section")
+    if accepted:
+        expected = [f"{label}: {sections[name]}" for label, name in READBACK.items()]
+        if sections["Accepted"].splitlines() != expected:
+            raise ValueError("Accepted must match this relay ID and all six facts, in order")
+    elif sections["Accepted"]:
+        raise ValueError("clear previous acceptance before starting a new relay")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--facts", action="store_true", help="print current Git facts for the handoff")
+    mode.add_argument("--accepted", action="store_true", help="require an exact read-back record")
+    args = parser.parse_args()
+    project = args.project.expanduser().resolve()
     try:
-        out = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=15)
-        return out.stdout.strip()
-    except Exception:
-        return ""
-
-
-def section(text: str, heading: str) -> str:
-    marker = f"## {heading}"
-    if marker not in text:
-        return ""
-    block = text.split(marker, 1)[1]
-    return block.split("\n## ", 1)[0].strip()
-
-
-def main() -> int:
-    if len(sys.argv) < 2:
-        print("usage: succession-check.py <project-path> [--accepted]")
-        return 2
-    project = Path(sys.argv[1]).expanduser().resolve()
-    want_accept = "--accepted" in sys.argv
-    handoff = project / HANDOFF
-    gaps: list[str] = []
-    notes: list[str] = []
-
-    if not handoff.exists():
-        print(f"GAP  missing {HANDOFF}")
+        live = facts(project)
+        if args.facts:
+            for name, value in live.items():
+                print(f"{name}: {value}")
+            return 0
+        verify((project / HANDOFF).read_text(encoding="utf-8"), live, args.accepted)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"GAP: {exc}")
         return 1
-    text = handoff.read_text(encoding="utf-8", errors="replace")
-    low = text.lower()
-
-    # --- live facts ------------------------------------------------------------
-    head = run(["git", "rev-parse", "HEAD"], project)
-    short = head[:7] if head else ""
-    branch = run(["git", "branch", "--show-current"], project)
-    dirty = run(["git", "status", "--porcelain"], project)
-
-    if not head:
-        notes.append("not a git repo (or git unavailable): HEAD checks skipped")
-    else:
-        if not re.search(rf"\b{short}\b", text):
-            gaps.append(f"handoff does not mention live HEAD {short}")
-        if branch and branch not in text:
-            notes.append(f"branch '{branch}' not named in the handoff")
-        if dirty:
-            if "dirty" not in low:
-                gaps.append("tree is dirty but the handoff does not say dirty")
-            for line in dirty.splitlines():
-                m = FILE_PREFIX.match(line) or re.match(r"^\s*\S{1,2}\s+(\S+)", line)
-                if m:
-                    path = m.group(1).strip('"')
-                    if path not in text:
-                        gaps.append(f"dirty file not named in the handoff: {path}")
-        elif "dirty" in low and "clean" not in low:
-            gaps.append("tree is clean but the handoff claims dirty files")
-
-    # --- the next move is executable ------------------------------------------
-    nxt = section(text, "Next 3 actions")
-    if not nxt:
-        gaps.append("no ## Next 3 actions section")
-    elif "`" not in nxt:
-        gaps.append("next actions carry no command in backticks")
-
-    # --- what is not proven is stated -----------------------------------------
-    evidence = section(text, "Evidence")
-    if evidence and "unverified" not in evidence.lower():
-        gaps.append("Evidence section does not list what is unverified")
-
-    risks = section(text, "Risks")
-    if risks:
-        rows = [r for r in risks.splitlines() if r.strip().startswith("|")]
-        if len(rows) < 3:  # header + separator + at least one risk
-            gaps.append("no concrete risk row")
-    else:
-        gaps.append("no ## Risks section")
-
-    # --- ownership: someone is named ------------------------------------------
-    own = section(text, "Ownership")
-    if own and "active writer" in own.lower():
-        line = [l for l in own.splitlines() if "active writer" in l.lower()][0]
-        if not re.search(r"(none|nobody|no writer)", line.lower()):
-            gaps.append("an active writer is named: do not relay mid-write")
-    elif own:
-        gaps.append("Ownership section does not name the active writer")
-
-    # --- the incoming arrived ------------------------------------------------
-    accepted = section(text, "Accepted")
-    if want_accept:
-        if not accepted:
-            gaps.append("no ## Accepted block (incoming has not restated the relay)")
-        else:
-            body = accepted.lower()
-            for field in ACCEPT_FIELDS:
-                if field not in body:
-                    gaps.append(f"Accepted block is missing '{field}'")
-            if "round" in body and re.search(r"round\s*[4-9]", body):
-                gaps.append("cross-check exceeded three rounds: escalate to the owner")
-
-    for note in notes:
-        print(f"NOTE {note}")
-    for gap in gaps:
-        print(f"GAP  {gap}")
-    print(f"succession-check: {len(gaps)} gap(s), {len(notes)} note(s)")
-    return 1 if gaps else 0
+    print("PASS: relay record matches checked facts")
+    return 0
 
 
 if __name__ == "__main__":
