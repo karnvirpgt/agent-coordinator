@@ -1,8 +1,9 @@
 # HANDOFF — name
 
 - Path:
-- HEAD: `git rev-parse --short HEAD`
+- Branch / HEAD: `git rev-parse --short HEAD`
 - Updated:
+- Coordinator budget: __% of __ (profile: high / normal / mechanical)
 
 ## Outcome
 
@@ -23,9 +24,21 @@ Not doing:
 
 -
 
+## Risks
+
+| Risk | Trigger | Mitigation |
+|---|---|---|
+| | | |
+
 ## Unverified
 
 -
+
+## Accepted
+
+Incoming coordinator writes exactly six lines here: outcome, gate, HEAD, next command,
+top risk, unverified. Until that block is correct the outgoing coordinator owns this
+file, and no terminal closes.
 
 ## Resume
 

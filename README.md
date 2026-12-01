@@ -27,8 +27,11 @@ In OpenCode, Codex, Pi, Orca, or any agent that can read files, say:
 OpenCode also loads the `coordinator` skill when the work is planning, delegation,
 or a handover. `/coordinator-start` does the same.
 
-At half context it writes `<project>/handoff/COORDINATOR.md`, runs `handoff-lint`,
-and stops. The next session reads that file. It does not replay the chat.
+At half context it writes `<project>/handoff/COORDINATOR.md`, runs `handoff-lint` and
+`succession-check`, then relays: a fresh coordinator restates the handoff, the old one
+corrects any drift, and only then does the old terminal close. `framework/SUCCESSION.md`
+is the full contract — one live coordinator at all times, worker terminals closed only
+after their work is saved and verified.
 
 ## How it grows
 

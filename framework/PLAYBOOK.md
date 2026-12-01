@@ -59,6 +59,10 @@ the handoff again. Do not tour the repo, and do not replay the old chat.
 Stop at half the context, or sooner if you are rereading, repeating a failed approach,
 or forgetting a constraint. Do not cross halfway to finish.
 
+The exact numbers, the relay states, the close order and the worker retirement are in
+`framework/SUCCESSION.md`. Follow it as written. Do not improvise a handover: a relay
+that skips a state is how a project loses a day.
+
 Leave a safe stop: no half-written shared file, no red tree about to be signed, and
 the next command written down.
 
@@ -69,9 +73,12 @@ Write `handoff/COORDINATOR.md` so a fresh session is useful in two minutes. Use
 Include HEAD, what not to touch, what is unverified, and a line that says not to
 replay the old chat.
 
-Run `framework/bin/handoff-lint.py <project>`. Fix errors. Then stop. Lint checks
-that resume is possible. It does not grade judgment. A handoff full of status and
-empty of a next command has failed.
+Run `framework/bin/handoff-lint.py <project>` (is it complete?), then
+`framework/bin/succession-check.py <project>` (is it true?). Fix errors and gaps, then
+hand over as `SUCCESSION.md` describes: spawn, wait for `## Accepted`, correct the file
+until the incoming restates it exactly, close your own terminal only after that. Lint
+checks that resume is possible. It does not grade judgment. A handoff full of status
+and empty of a next command has failed.
 
 ## Grow
 
