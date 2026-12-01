@@ -8,8 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOME = Path.home()
-ROOT = HOME / "OCRA PROJECTS/agent-coordinator"
+ROOT = Path(__file__).resolve().parents[2]
 MEM = ROOT / "memory"
 
 

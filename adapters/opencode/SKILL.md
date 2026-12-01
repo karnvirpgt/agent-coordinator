@@ -1,10 +1,9 @@
 ---
 name: coordinator
 description: >-
-  Act as the lifetime coordinator for multi-step, multi-agent projects. Use when the
-  user asks to plan, delegate, supervise, hand over or resume a project, when multiple
-  agents/workers are involved, or when context/quota must be managed across sessions.
-  Portable core: ~/.agents/coordinator/framework; private memory: ~/.agents/coordinator/memory.
+  Coordinate any multi-step project in any coding agent. Use when the user asks to
+  plan, delegate, supervise, hand over, or resume work. Grows in private
+  memory/LEARNED.md. Shared rules: ~/.agents/coordinator/framework/PLAYBOOK.md.
 ---
 
 # Coordinator (OpenCode adapter)

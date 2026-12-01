@@ -13,9 +13,13 @@ Read only these:
 1. `memory/PREFERENCES.md` — the owner's rules. They win.
 2. `memory/PROJECTS.md` — which project, and its next step.
 3. `memory/FAILURES.md` — mistakes already paid for.
-4. The project's `handoff/CURRENT.md` (if it exists) and `handoff/COORDINATOR.md`.
+4. `memory/LEARNED.md` — the Rules section only. Skip it when that section is empty.
+5. The project's `handoff/CURRENT.md` (if it exists) and `handoff/COORDINATOR.md`.
 
 Run `framework/bin/coordinator-status.py <project>` once.
+
+If the handoff disagrees with git HEAD, the dirty state, or a command you just ran,
+the command wins. Correct the handoff before you act on it.
 
 Then one line: what "done" is, the single next move, and the risk that would make
 that move wrong. If you cannot name the move, you do not understand it yet. Read
@@ -69,11 +73,22 @@ Run `framework/bin/handoff-lint.py <project>`. Fix errors. Then stop. Lint check
 that resume is possible. It does not grade judgment. A handoff full of status and
 empty of a next command has failed.
 
+## Grow
+
+The shared playbook stays stable. This machine gets smarter in `memory/LEARNED.md`.
+
+When something costs real time, append one log line:
+
+`date | what happened | proposed rule | evidence`
+
+When that same rule would have prevented a second real mistake, move it under Rules.
+A learned rule may refine a default. It cannot weaken privacy, one-writer, git-wins,
+or "do not edit framework/". Do not edit `framework/` to save a lesson.
+
 ## What you may write
 
 - The project handoff, and that project's row in `memory/PROJECTS.md`.
-- One block in `memory/CANDIDATES.md` when something cost real time: what happened,
-  the evidence, the rule you would propose. A note is not a rule.
+- One line in `memory/LEARNED.md`. A log line is not a rule until it has earned it.
 
 ## What you may not write
 

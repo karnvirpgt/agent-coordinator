@@ -1,52 +1,60 @@
 # Agent Coordinator
 
-A portable coordinator for long-running agent work. Not a coding agent. The role
-that keeps the map, and the private memory that survives the chat.
+A coordinator any coding agent can use. Not an app, and not a coder. It keeps the
+map, picks one next move, and gets smarter on your machine without changing the
+shared rules.
 
-**One line:** one outcome, one next move, proof. Stop at half context.
-
-## Layout
-
-```
-framework/PLAYBOOK.md          the whole contract
-framework/templates/           handoff, worker brief
-framework/bin/                 handoff-lint, coordinator-status
-adapters/                      one pointer per app; they do not restate the rules
-memory/                        private, gitignored, except this README
-```
+**One line:** one outcome, one next move, proof.
 
 ## Install
 
 ```sh
-git clone https://github.com/karnvirpgt/agent-coordinator.git \
-  "$HOME/OCRA PROJECTS/agent-coordinator"
-ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator" "$HOME/.agents/coordinator"
-ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator/adapters/opencode" \
-        "$HOME/.agents/skills/coordinator"
-git -C "$HOME/OCRA PROJECTS/agent-coordinator" config core.hooksPath hooks
-mkdir -p "$HOME/.config/opencode/commands"
-ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator/adapters/opencode/commands/coordinator-start.md" \
-        "$HOME/.config/opencode/commands/coordinator-start.md"
+git clone https://github.com/karnvirpgt/agent-coordinator.git
+cd agent-coordinator
+./install.sh
 ```
+
+`install.sh` links the skill into `~/.agents`, installs the OpenCode command, turns
+on the safety hook, and creates private memory files if you do not have them.
+Running it again does not overwrite memory.
 
 ## Use
 
-Say: **Read `~/.agents/coordinator/framework/PLAYBOOK.md` and `memory/PREFERENCES.md`,
-then continue `<project>`.**
+In OpenCode, Codex, Pi, Orca, or any agent that can read files, say:
 
-At half context the coordinator writes `handoff/COORDINATOR.md`, runs `handoff-lint`,
-and stops. The next session reads the files. It does not replay the chat.
+> Read `~/.agents/coordinator/framework/PLAYBOOK.md` and `memory/PREFERENCES.md`, then continue `<project>`.
 
-## What an agent may change
+OpenCode also loads the `coordinator` skill when the work is planning, delegation,
+or a handover. `/coordinator-start` does the same.
 
-Project handoffs, its row in `memory/PROJECTS.md`, and append-only notes in
-`memory/CANDIDATES.md`. It does not edit `framework/`. The owner does. That is the
-filter: a low-quality session cannot rewrite the rules, and there is no model
-registry to keep current.
+At half context it writes `<project>/handoff/COORDINATOR.md`, runs `handoff-lint`,
+and stops. The next session reads that file. It does not replay the chat.
 
-`memory/` is never pushed. A friend who clones this repo starts with an empty memory.
+## How it grows
 
-## Status
+Lessons go in `memory/LEARNED.md` on your machine. A note becomes a local rule only
+after it would have prevented a second real mistake. Those rules can refine a
+default. They cannot weaken privacy, one writer per file, "git wins over a stale
+handoff", or the ban on editing `framework/`.
 
-`0.3.0` — the coordinator is a chief of staff: one outcome, one next move, proof,
-and almost no process. 0.2.0 was the cut. 0.1.0 was the ceremony.
+The shared playbook does not absorb one user's session. That is what keeps a bad
+run from changing the skill for everyone else.
+
+`memory/` is gitignored. A clone starts from the templates.
+
+## Layout
+
+```
+install.sh
+framework/PLAYBOOK.md       the contract
+framework/templates/        handoff, worker brief, empty memory
+framework/bin/              handoff-lint, coordinator-status
+adapters/                   pointers for OpenCode, Codex, Pi, Orca
+memory/                     private, created on install
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+`0.4.0`
