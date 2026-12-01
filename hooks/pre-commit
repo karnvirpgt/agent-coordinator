@@ -1,0 +1,10 @@
+#!/bin/sh
+# framework/ is owner-owned. Fail closed unless this commit was explicitly allowed.
+if git diff --cached --name-only --diff-filter=ACMRD | grep -q '^framework/'; then
+  if [ "$COORDINATOR_FRAMEWORK_OK" != "1" ]; then
+    echo "refusing commit: framework/ changed." >&2
+    echo "Only when the owner asked: COORDINATOR_FRAMEWORK_OK=1 git commit ..." >&2
+    exit 1
+  fi
+fi
+exit 0

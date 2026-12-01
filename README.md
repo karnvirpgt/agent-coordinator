@@ -23,6 +23,10 @@ git clone https://github.com/karnvirpgt/agent-coordinator.git \
 ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator" "$HOME/.agents/coordinator"
 ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator/adapters/opencode" \
         "$HOME/.agents/skills/coordinator"
+git -C "$HOME/OCRA PROJECTS/agent-coordinator" config core.hooksPath hooks
+mkdir -p "$HOME/.config/opencode/commands"
+ln -sfn "$HOME/OCRA PROJECTS/agent-coordinator/adapters/opencode/commands/coordinator-start.md" \
+        "$HOME/.config/opencode/commands/coordinator-start.md"
 ```
 
 ## Use

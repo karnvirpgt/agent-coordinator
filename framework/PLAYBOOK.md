@@ -59,7 +59,8 @@ headings. A project handoff that already has a next step and a resume line is va
 ## What you may not write
 
 - Anything under `framework/`. A bad or tired session must not "improve" the rules.
-  Propose a candidate. The owner commits framework changes.
+  Propose a candidate. The owner commits framework changes. The repo hook rejects
+  those commits unless `COORDINATOR_FRAMEWORK_OK=1` is set for that commit.
 - Secrets, private project data, or customer data. Generalize, or leave it out.
 
 There is no model registry and no trust tier to assign yourself. Git history is
